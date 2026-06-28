@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header__badge">Stay organized</div>
+        <h1 class="header__title">Task Manager</h1>
+        <p class="header__subtitle">Capture what matters. Finish what counts.</p>
+      </header>
+
+      <main class="card">
+        <form class="add-form" id="add-form" autocomplete="off">
+          <input
+            class="add-form__input"
+            id="task-input"
+            type="text"
+            placeholder="What needs to be done?"
+            maxlength="200"
+            aria-label="New task"
+          />
+          <button class="add-form__button" type="submit" aria-label="Add task">
+            Add
+          </button>
+        </form>
+
+        <div class="toolbar" id="toolbar" hidden>
+          <div class="filters" role="tablist" aria-label="Filter tasks">
+            <button class="filter filter--active" data-filter="all" role="tab" aria-selected="true">
+              All
+            </button>
+            <button class="filter" data-filter="active" role="tab" aria-selected="false">
+              Active
+            </button>
+            <button class="filter" data-filter="completed" role="tab" aria-selected="false">
+              Completed
+            </button>
+          </div>
+          <button class="clear-btn" id="clear-completed" type="button" hidden>
+            Clear completed
+          </button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+        <div class="empty" id="empty-state">
+          <div class="empty__icon" aria-hidden="true">✦</div>
+          <p class="empty__title">No tasks yet</p>
+          <p class="empty__text">Add your first task above to get started.</p>
+        </div>
+
+        <footer class="footer" id="footer" hidden>
+          <span id="task-count">0 tasks remaining</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
